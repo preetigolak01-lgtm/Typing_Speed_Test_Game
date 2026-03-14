@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Typing Speed Game</title>
+
+<style>
+body{
+    text-align:center;
+    font-family:Arial;
+    background:linear-gradient(135deg,#00c6ff,#0072ff);
+    color:white;
+}
+
+.container{
+    margin-top:80px;
+}
+
+input{
+    padding:10px;
+    font-size:18px;
+    width:200px;
+}
+
+h2{
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>⌨ Typing Speed Test</h1>
+
+<h2>Word: <span id="word">start</span></h2>
+
+<input type="text" id="input" placeholder="Type word here">
+
+<h2>Score: <span id="score">0</span></h2>
+<h2>Time: <span id="time">30</span></h2>
+
+</div>
+
+<script>
+
+const words = [
+"javascript","coding","game","github","developer",
+"computer","program","design","keyboard","screen"
+]
+
+const wordDisplay = document.getElementById("word")
+const input = document.getElementById("input")
+const scoreDisplay = document.getElementById("score")
+const timeDisplay = document.getElementById("time")
+
+let score = 0
+let time = 30
+
+function randomWord(){
+    return words[Math.floor(Math.random()*words.length)]
+}
+
+function setWord(){
+    wordDisplay.innerText = randomWord()
+}
+
+input.addEventListener("input", function(){
+
+    if(input.value === wordDisplay.innerText){
+
+        score++
+        scoreDisplay.innerText = score
+
+        input.value = ""
+        setWord()
+
+    }
+
+})
+
+function countdown(){
+
+    time--
+    timeDisplay.innerText = time
+
+    if(time === 0){
+
+        alert("Game Over! Score: " + score)
+        location.reload()
+
+    }
+
+}
+
+setWord()
+setInterval(countdown,1000)
+
+</script>
+
+</body>
+</html>
